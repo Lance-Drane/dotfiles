@@ -390,6 +390,11 @@ oxwm.monitor.warp_cursor(true)
 oxwm.monitor.warp_cursor_on_send(true)
 
 -- Workspace (tag) navigation
+
+-- cycle between nonempty tags (will not cycle to unused workspace)
+oxwm.key.bind({ modkey }, "Tab", oxwm.tag.view_next_nonempty())
+oxwm.key.bind({ modkey, "Shift" }, "Tab", oxwm.tag.view_previous_nonempty())
+
 -- Switch to workspace N (tags are 0-indexed, so tag "1" is index 0)
 oxwm.key.bind({ modkey }, "1", oxwm.tag.view(0))
 oxwm.key.bind({ modkey }, "2", oxwm.tag.view(1))
