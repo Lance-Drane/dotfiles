@@ -2,7 +2,7 @@
 
 # usage: dmenu-character-selector <character file> <prompt>
 # <character file> should consist of the character you select, then whitespace, then any desired search terms
-set -eu
+set -u
 
 [ -e "$1" ] || {
 	notify-send --urgency low --transient "File $1 does not exist"
