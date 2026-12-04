@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# reconfigure core Xorg settings (no long-term processes here)
+# This does NOT reconfigure monitors (should be done in a script outside of version control)
+# This does NOT reset the wallpaper
+#
+# a few places to run this:
+#   1: In the startup script, this script can be run as a background script.
+#   2: This can also be executed at any time directly, though again best to run this after xrandr
+#
+# Man pages include xkeyboard-config(7) to see everything which can be changed with setxkbmap
+
+xset r rate 200 50 &
+#xset s 1500 5 &
+#xset dpms 1500 1500 3000 &
+
+setxkmap -option ''                                         # reset keyboard map
+xset -q | grep -q 'Caps Lock\s*on' && xdotool key Caps_lock # make sure Caps Lock is off
+setxkbmap -option 'caps:escape_shifted_capslock,compose:ralt'
