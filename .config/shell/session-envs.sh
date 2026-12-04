@@ -32,6 +32,7 @@ export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME}/ripgrep/config"
 export WGETRC="${XDG_CONFIG_HOME}/wget/wgetrc"
 export LESSHISTFILE="${XDG_STATE_HOME}/lesshst" # this can be removed once all my computers use Less version >= 598
 export FFMPEG_DATADIR="${XDG_CONFIG_HOME}/ffmpeg"
+export XCOMPOSEFILE="${XDG_CONFIG_HOME}/xkb/Compose"
 # ZSH - note that this does not handle zprofile, only zshrc; also note that using this with zshenv is probably a bad idea
 export ZDOTDIR="${XDG_CONFIG_HOME}/zsh"
 # Starship

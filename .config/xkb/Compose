@@ -1,0 +1,7 @@
+include "%L"
+
+# check the location of the Compose file (get from Compose(5)) to avoid overwriting its keybinds
+
+<Multi_key> <plus> <1>		: "👍"
+<Multi_key> <minus> <1>		: "👎"
+
