@@ -21,18 +21,18 @@ include "%L"
 <Multi_key> <numbersign> <d> <d>	: "𝆓"  # dynamic - decrescendo
 
 # chess - braceright + color + piece (always shift)
-<Multi_key> <braceright> <W> <K>	 : "♔" u2654	# white chess king
-<multi_key> <braceright> <W> <Q>	 : "♕" u2655	# white chess queen
-<multi_key> <braceright> <W> <R>	 : "♖" u2656	# white chess rook
-<multi_key> <braceright> <W> <B>	 : "♗" u2657	# white chess bishop
-<multi_key> <braceright> <W> <N>	 : "♘" u2658	# white chess knight
-<multi_key> <braceright> <W> <P>	 : "♙" u2659	# white chess pawn
-<multi_key> <braceright> <B> <K>	 : "♚" u265a	# black chess king
-<multi_key> <braceright> <B> <Q>	 : "♛" u265b	# black chess queen
-<multi_key> <braceright> <B> <R>	 : "♜" u265c	# black chess rook
-<multi_key> <braceright> <B> <B>	 : "♝" u265d	# black chess bishop
-<multi_key> <braceright> <B> <N>	 : "♞" u265e	# black chess knight
-<multi_key> <braceright> <B> <P>	 : "♟" u265f	# black chess pawn
+<Multi_key> <braceright> <W> <K>	 : "♔"
+<multi_key> <braceright> <W> <Q>	 : "♕"
+<multi_key> <braceright> <W> <R>	 : "♖"
+<multi_key> <braceright> <W> <B>	 : "♗"
+<multi_key> <braceright> <W> <N>	 : "♘"
+<multi_key> <braceright> <W> <P>	 : "♙"
+<multi_key> <braceright> <B> <K>	 : "♚"
+<multi_key> <braceright> <B> <Q>	 : "♛"
+<multi_key> <braceright> <B> <R>	 : "♜"
+<multi_key> <braceright> <B> <B>	 : "♝"
+<multi_key> <braceright> <B> <N>	 : "♞"
+<multi_key> <braceright> <B> <P>	 : "♟"
 
 # playing cards - leftbracket + rank + suit + rightbracket (no shift)
 # spades
