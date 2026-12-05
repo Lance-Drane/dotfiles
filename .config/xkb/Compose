@@ -2,6 +2,100 @@ include "%L"
 
 # check the location of the Compose file (get from Compose(5)) to avoid overwriting its keybinds
 
+# faster emojis
 <Multi_key> <plus> <1>		: "👍"
 <Multi_key> <minus> <1>		: "👎"
 
+# music - preceed all with <numbersign>
+<Multi_key> <numbersign> <c> <b> 	: "𝄢"  # clef - base / "F"
+<Multi_key> <numbersign> <c> <a> 	: "𝄡"  # clef - alto / tenor / "C"
+<Multi_key> <numbersign> <c> <t> 	: "𝄞"  # clef - treble / "G"
+<Multi_key> <numbersign> <x>		: "𝄪"  # double sharp
+<Multi_key> <numbersign> <B>		: "𝄫"  # double flat
+<Multi_key> <numbersign> <w>		: "𝅝"  # whole note
+<Multi_key> <numbersign> <s>		: "𝅘𝅥𝅯"  # sixteenth note
+<Multi_key> <numbersign> <d> <p>	: "𝆏"  # dynamic - piano
+<Multi_key> <numbersign> <d> <m>	: "𝆐"  # dynamic - mezzo
+<Multi_key> <numbersign> <d> <f>	: "𝆑"  # dynamic - forte
+<Multi_key> <numbersign> <d> <c>	: "𝆒"  # dynamic - crescendo
+<Multi_key> <numbersign> <d> <d>	: "𝆓"  # dynamic - decrescendo
+
+# chess - braceright + color + piece (always shift)
+<Multi_key> <braceright> <W> <K>	 : "♔" u2654	# white chess king
+<multi_key> <braceright> <W> <Q>	 : "♕" u2655	# white chess queen
+<multi_key> <braceright> <W> <R>	 : "♖" u2656	# white chess rook
+<multi_key> <braceright> <W> <B>	 : "♗" u2657	# white chess bishop
+<multi_key> <braceright> <W> <N>	 : "♘" u2658	# white chess knight
+<multi_key> <braceright> <W> <P>	 : "♙" u2659	# white chess pawn
+<multi_key> <braceright> <B> <K>	 : "♚" u265a	# black chess king
+<multi_key> <braceright> <B> <Q>	 : "♛" u265b	# black chess queen
+<multi_key> <braceright> <B> <R>	 : "♜" u265c	# black chess rook
+<multi_key> <braceright> <B> <B>	 : "♝" u265d	# black chess bishop
+<multi_key> <braceright> <B> <N>	 : "♞" u265e	# black chess knight
+<multi_key> <braceright> <B> <P>	 : "♟" u265f	# black chess pawn
+
+# playing cards - leftbracket + rank + suit + rightbracket (no shift)
+# spades
+<Multi_key> <bracketleft> <a> <s> <bracketright>  : "🂡"
+<Multi_key> <bracketleft> <2> <s> <bracketright>  : "🂢"
+<Multi_key> <bracketleft> <3> <s> <bracketright>  : "🂣"
+<Multi_key> <bracketleft> <4> <s> <bracketright>  : "🂤"
+<Multi_key> <bracketleft> <5> <s> <bracketright>  : "🂥"
+<Multi_key> <bracketleft> <6> <s> <bracketright>  : "🂦"
+<Multi_key> <bracketleft> <7> <s> <bracketright>  : "🂧"
+<Multi_key> <bracketleft> <8> <s> <bracketright>  : "🂨"
+<Multi_key> <bracketleft> <9> <s> <bracketright>  : "🂩"
+<Multi_key> <bracketleft> <t> <s> <bracketright>  : "🂪"
+<Multi_key> <bracketleft> <j> <s> <bracketright>  : "🂫"
+<Multi_key> <bracketleft> <n> <s> <bracketright>  : "🂬"
+<Multi_key> <bracketleft> <q> <s> <bracketright>  : "🂭"
+<Multi_key> <bracketleft> <k> <s> <bracketright>  : "🂮"
+# hearts
+<Multi_key> <bracketleft> <a> <h> <bracketright>  : "🂱"
+<Multi_key> <bracketleft> <2> <h> <bracketright>  : "🂲"
+<Multi_key> <bracketleft> <3> <h> <bracketright>  : "🂳"
+<Multi_key> <bracketleft> <4> <h> <bracketright>  : "🂴"
+<Multi_key> <bracketleft> <5> <h> <bracketright>  : "🂵"
+<Multi_key> <bracketleft> <6> <h> <bracketright>  : "🂶"
+<Multi_key> <bracketleft> <7> <h> <bracketright>  : "🂷"
+<Multi_key> <bracketleft> <8> <h> <bracketright>  : "🂸"
+<Multi_key> <bracketleft> <9> <h> <bracketright>  : "🂹"
+<Multi_key> <bracketleft> <t> <h> <bracketright>  : "🂺"
+<Multi_key> <bracketleft> <j> <h> <bracketright>  : "🂻"
+<Multi_key> <bracketleft> <n> <h> <bracketright>  : "🂼"
+<Multi_key> <bracketleft> <q> <h> <bracketright>  : "🂽"
+<Multi_key> <bracketleft> <k> <h> <bracketright>  : "🂾"
+# diamonds
+<Multi_key> <bracketleft> <a> <d> <bracketright>  : "🃁"
+<Multi_key> <bracketleft> <2> <d> <bracketright>  : "🃂"
+<Multi_key> <bracketleft> <3> <d> <bracketright>  : "🃃"
+<Multi_key> <bracketleft> <4> <d> <bracketright>  : "🃄"
+<Multi_key> <bracketleft> <5> <d> <bracketright>  : "🃅"
+<Multi_key> <bracketleft> <6> <d> <bracketright>  : "🃆"
+<Multi_key> <bracketleft> <7> <d> <bracketright>  : "🃇"
+<Multi_key> <bracketleft> <8> <d> <bracketright>  : "🃈"
+<Multi_key> <bracketleft> <9> <d> <bracketright>  : "🃉"
+<Multi_key> <bracketleft> <t> <d> <bracketright>  : "🃊"
+<Multi_key> <bracketleft> <j> <d> <bracketright>  : "🃋"
+<Multi_key> <bracketleft> <n> <d> <bracketright>  : "🃌"
+<Multi_key> <bracketleft> <q> <d> <bracketright>  : "🃍"
+<Multi_key> <bracketleft> <k> <d> <bracketright>  : "🃎"
+# clubs
+<Multi_key> <bracketleft> <a> <c> <bracketright>  : "🃑"
+<Multi_key> <bracketleft> <2> <c> <bracketright>  : "🃒"
+<Multi_key> <bracketleft> <3> <c> <bracketright>  : "🃓"
+<Multi_key> <bracketleft> <4> <c> <bracketright>  : "🃔"
+<Multi_key> <bracketleft> <5> <c> <bracketright>  : "🃕"
+<Multi_key> <bracketleft> <6> <c> <bracketright>  : "🃖"
+<Multi_key> <bracketleft> <7> <c> <bracketright>  : "🃗"
+<Multi_key> <bracketleft> <8> <c> <bracketright>  : "🃘"
+<Multi_key> <bracketleft> <9> <c> <bracketright>  : "🃙"
+<Multi_key> <bracketleft> <t> <c> <bracketright>  : "🃚"
+<Multi_key> <bracketleft> <j> <c> <bracketright>  : "🃛"
+<Multi_key> <bracketleft> <n> <c> <bracketright>  : "🃜"
+<Multi_key> <bracketleft> <q> <c> <bracketright>  : "🃝"
+<Multi_key> <bracketleft> <k> <c> <bracketright>  : "🃞"
+# misc
+<Multi_key> <bracketleft> <c> <b> <bracketright>  : "🂠" # card back
+<Multi_key> <bracketleft> <b> <j> <bracketright>  : "🃏" # black joker
+<Multi_key> <bracketleft> <w> <j> <bracketright>  : "🃟" # white joker
