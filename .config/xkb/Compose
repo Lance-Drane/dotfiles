@@ -22,17 +22,17 @@ include "%L"
 
 # chess - braceright + color + piece (always shift)
 <Multi_key> <braceright> <W> <K>	 : "♔"
-<multi_key> <braceright> <W> <Q>	 : "♕"
-<multi_key> <braceright> <W> <R>	 : "♖"
-<multi_key> <braceright> <W> <B>	 : "♗"
-<multi_key> <braceright> <W> <N>	 : "♘"
-<multi_key> <braceright> <W> <P>	 : "♙"
-<multi_key> <braceright> <B> <K>	 : "♚"
-<multi_key> <braceright> <B> <Q>	 : "♛"
-<multi_key> <braceright> <B> <R>	 : "♜"
-<multi_key> <braceright> <B> <B>	 : "♝"
-<multi_key> <braceright> <B> <N>	 : "♞"
-<multi_key> <braceright> <B> <P>	 : "♟"
+<Multi_key> <braceright> <W> <Q>	 : "♕"
+<Multi_key> <braceright> <W> <R>	 : "♖"
+<Multi_key> <braceright> <W> <B>	 : "♗"
+<Multi_key> <braceright> <W> <N>	 : "♘"
+<Multi_key> <braceright> <W> <P>	 : "♙"
+<Multi_key> <braceright> <B> <K>	 : "♚"
+<Multi_key> <braceright> <B> <Q>	 : "♛"
+<Multi_key> <braceright> <B> <R>	 : "♜"
+<Multi_key> <braceright> <B> <B>	 : "♝"
+<Multi_key> <braceright> <B> <N>	 : "♞"
+<Multi_key> <braceright> <B> <P>	 : "♟"
 
 # playing cards - leftbracket + rank + suit + rightbracket (no shift)
 # spades
