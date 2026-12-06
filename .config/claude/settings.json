@@ -8,7 +8,8 @@
   "enableArtifact": false,
   "enabledPlugins": {
     "ponytail@ponytail": true,
-    "pyright-lsp@claude-plugins-official": true
+    "pyright-lsp@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
