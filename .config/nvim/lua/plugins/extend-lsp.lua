@@ -5,6 +5,7 @@ return {
 			opts.servers.ruff = {
 				init_options = {
 					settings = {
+						configurationPreference = "filesystemFirst",
 						lineLength = 100,
 					},
 				},
