@@ -5,15 +5,6 @@
 # This script should also be run as a background script in the WM startup, like so:
 #xss-lock --transfer-sleep-lock -- wm-lockscreen &
 
-imagemagick() {
-	# TODO: wrapper for imagemagick 'convert' -> 'magick' migration, remove when ready
-	if command -v magick >/dev/null; then
-		command magick "$@"
-	else
-		command convert "$@"
-	fi
-}
-
 get_notification_level() {
 	notification_level=$(dunstctl get-pause-level)
 	# TODO: remove this check once on Dunst >= 1.10.0
@@ -62,11 +53,19 @@ set -- $(wpctl get-volume @DEFAULT_SINK@)
 muted_args="$#"
 wpctl set-mute @DEFAULT_SINK@ 1
 
+IMAGEMAGICK_COMMAND=''
+# TODO: wrapper for imagemagick 'convert' -> 'magick' migration, remove when ready
+if command -v magick >/dev/null; then
+	IMAGEMAGICK_COMMAND='magick'
+elif command -v convert >/dev/null; then
+	IMAGEMAGICK_COMMAND='convert'
+fi
+
 # handle locking screen, generating image for each monitor
 # use cache as much as possible to avoid running imagemagick
 lock_args='-c 7dcfff' # tokyonight cyan
 wallpaper_lock_file="$WALLPAPER_LOCKSCREEN"
-if [ -e "$wallpaper_lock_file" ]; then
+if [ -e "$wallpaper_lock_file" ] && [ -n "$IMAGEMAGICK_COMMAND" ]; then
 	CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/i3lock-multimonitor"
 	[ -e "$CACHE_DIR" ] || mkdir -p "$CACHE_DIR"
 	IMG_SUM=$(cksum <"$wallpaper_lock_file" | cut -d ' ' -f 1)
@@ -100,7 +99,7 @@ if [ -e "$wallpaper_lock_file" ]; then
 			screen_y="$4"
 			CACHE_IMG="$CACHE_DIR"/"$IMG_SUM.${screen_width}x${screen_height}".png
 			if ! [ -e "$CACHE_IMG" ]; then
-				imagemagick "$wallpaper_lock_file" -resize "${screen_width}x${screen_height}^" -gravity Center -crop "${screen_width}x${screen_height}+0+0" +repage "$CACHE_IMG"
+				"$IMAGEMAGICK_COMMAND" "$wallpaper_lock_file" -resize "${screen_width}x${screen_height}^" -gravity Center -crop "${screen_width}x${screen_height}+0+0" +repage "$CACHE_IMG"
 			fi
 			if [ "$OUTPUT_IMG_WIDTH" -lt $((screen_width + screen_x)) ]; then OUTPUT_IMG_WIDTH=$((screen_width + screen_x)); fi
 			if [ "$OUTPUT_IMG_HEIGHT" -lt $((screen_height + screen_y)) ]; then OUTPUT_IMG_HEIGHT=$((screen_height + screen_y)); fi
@@ -109,9 +108,9 @@ if [ -e "$wallpaper_lock_file" ]; then
 			IFS="$OIFS"
 		done
 
-		imagemagick -size ${OUTPUT_IMG_WIDTH}x${OUTPUT_IMG_HEIGHT} 'xc:black' "$OUTPUT_IMG"
+		"$IMAGEMAGICK_COMMAND" -size ${OUTPUT_IMG_WIDTH}x${OUTPUT_IMG_HEIGHT} 'xc:black' "$OUTPUT_IMG"
 		# shellcheck disable=2086 # deliberate split
-		imagemagick "$OUTPUT_IMG" -colorspace sRGB $magick_args "$OUTPUT_IMG"
+		"$IMAGEMAGICK_COMMAND" "$OUTPUT_IMG" -colorspace sRGB $magick_args "$OUTPUT_IMG"
 	fi
 
 	lock_args="-i $OUTPUT_IMG"
