@@ -41,9 +41,9 @@ This repo currently tries to make minimal assumptions about ANY configuration ou
 
 The eventual plan is to track the exact packages for each distro somewhere in `~/.local/share/dotfiles/`
 
-Dependencies should be managed through the distro's package manager as much as possible. Neovim and a few other packages are bleeding-edge so are managed manually.
+Dependencies should be managed through the distro's package manager as much as possible. On non-rolling release distros, Neovim and a few other packages are bleeding-edge so are managed manually.
 
-A note about any Debian-derived distro: install `jq` through apt, then run the various `deb-install-*` scripts in `bin/` . This installs several packages which publish releases on Github. Try to avoid using Snaps as much as possible, unless the associated processes would be run in an extremely narrow sandbox and won't need to read/write any files outside of their install directory.
+A note about any Debian-derived distro: install `jq` through apt, then run the various `deb-install-*` scripts in `bin/` . This installs several packages which publish releases on Github. Try to avoid using Snaps/Flatpaks/AppImages as much as possible, unless the associated processes would be run in an extremely narrow sandbox and won't need to read/write any files outside of their install directory.
 
 ### X11-specific
 
@@ -79,9 +79,9 @@ TODO - some things here may end up being used only on X11, even if I know they h
   - updating NVIDIA drivers will sometimes break this until reboot, so a backup terminal which isn't GPU-accelerated makes sense
 - `dunst` - notification display
 - `notify-send` (usually in `libnotify`) - used to send notifications. Technically doesn't require X11/Wayland but would be quite pointless without it
-- `clipcat` - clipboard manager
-  - This might NOT work for Wayland but I haven't done research on it. My config requires Rofi, can use FZF through `clipcat-menu --finder=fzf` (managed through `deb-install-deps` on Debian) for TTY-only purposes but Tmux probably makes more sense there
-- `xdg-open` - standard for Linux, BSD, and whatever else follows the Freedesktop spec
+- `clipcat` - clipboard manager (managed through `deb-install-deps` on Debian)
+  - This might NOT work for Wayland but I haven't done research on it. My config requires Rofi, can use FZF through `clipcat-menu --finder=fzf` for TTY-only purposes but Tmux probably makes more sense there
+- `xdg-open` - standard URI/file opener for Linux, BSD, and whatever else follows the Freedesktop spec
   - I have an override script but the main package should also be installed, because I do use it as a fallback and applications sometimes hardcode `/usr/bin/xdg-open`. I don't commit or manage `${XDG_CONFIG_HOME}/mimeapps.list` directly.
 - `zathura` - for PDFs, PostScript, and DjVu files
 
@@ -103,13 +103,13 @@ All of these tools should work in the TTY or a terminal emulator. Sometimes also
 - `curl` AND `wget` - I usually use `curl` in scripts but sometimes use `wget`
 - `jq` - any POSIX script which calls a JSON API will use this (sometimes it's okay to write these scripts in Python)
 - `python` - needed for a couple of my own scripts. Currently targeting `>=3.12`
-- `ripgrep` - required by LazyVim (managed through `deb-install-deps` on Debian)
-- `fd` - required by LazyVim (managed through `deb-install-deps` on Debian)
+- `ripgrep` - different `grep`, required by LazyVim (managed through `deb-install-deps` on Debian)
+- `fd` - different `find`, required by LazyVim (managed through `deb-install-deps` on Debian)
 - `fzf` - required by LazyVim (managed through `deb-install-deps` on Debian)
-- `batcat` / `bat` - useful for some shell integrations (managed through `deb-install-deps` on Debian)
-- `eza`
-- `delta` (sometimes called `git-delta`) - needed for any kind of CLI git integrations to work with my configuration (managed through `deb-install-deps` on Debian)
-- `lazygit` - required by LazyVim
+- `batcat` / `bat` - cat with coloration, paging, and styling; useful for some shell integrations (managed through `deb-install-deps` on Debian)
+- `eza` - nicer `ls` / `tree`, useful for some shell integrations
+- `delta` (sometimes called `git-delta`) - syntax highlighting for Git and ripgrep, needed for any kind of CLI git integrations to work with my configuration (managed through `deb-install-deps` on Debian)
+- `lazygit` - a Git TUI, required by LazyVim but is also nice to run standalone
 
 - `pipewire` / `pipewire-pulse` / `pipewire-alsa` / `wireplumber` - handle audio. Use `wpctl` for scripting.
 
