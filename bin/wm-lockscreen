@@ -50,8 +50,12 @@ playerctl --all-players pause 2>/dev/null
 # shellcheck disable=2046 # deliberate split
 set -- $(wpctl get-volume @DEFAULT_SINK@)
 # output will have [MUTED] appended if muted
-muted_args="$#"
+sink_muted_args="$#"
 wpctl set-mute @DEFAULT_SINK@ 1
+# shellcheck disable=2046 # deliberate split
+set -- $(wpctl get-volume @DEFAULT_SOURCE@)
+source_muted_args="$#"
+wpctl set-mute @DEFAULT_SOURCE@ 1
 
 IMAGEMAGICK_COMMAND=''
 # TODO: wrapper for imagemagick 'convert' -> 'magick' migration, remove when ready
@@ -154,4 +158,5 @@ fi
 
 # post-lock: resume notifications (if enabled) and unmute (don't autoplay videos)
 restart_notifications
-if [ "$muted_args" -le 2 ]; then wpctl set-mute @DEFAULT_SINK@ 0; fi
+if [ "$sink_muted_args" -le 2 ]; then wpctl set-mute @DEFAULT_SINK@ 0; fi
+if [ "$source_muted_args" -le 2 ]; then wpctl set-mute @DEFAULT_SOURCE@ 0; fi
