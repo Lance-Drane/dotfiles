@@ -54,24 +54,28 @@ export LESS="-iMR --use-color"
 #export LESSOPEN="| /usr/bin/lesspipe %s"
 #export LESSCLOSE="| /usr/bin/lesspipe %s %s"
 
-# colored man pages, not perfect
-# export MANROFFOPT='-c'
-# export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-
-# another way: using nvim (WARNING: don't use if installing from snap (LOL))
-export MANPAGER='nvim +Man! '
-
-# old way of doing colored man pages, sometimes better than using bat; see https://unix.stackexchange.com/questions/119/colors-in-man-pages
-#export MANPAGER="less -s -M -Dd+g -Du+b"
-#export MANPAGER="less -s -M +Gg"
-# export LESS_TERMCAP_mb=$'\e[1;31m'     # begin bold
-# export LESS_TERMCAP_md=$'\e[1;34m'     # begin blink
-# export LESS_TERMCAP_so=$'\e[01;45;37m' # begin reverse video
-# export LESS_TERMCAP_us=$'\e[01;36m'    # begin underline
-# export LESS_TERMCAP_me=$'\e[0m'        # reset bold/blink
-# export LESS_TERMCAP_se=$'\e[0m'        # reset reverse video
-# export LESS_TERMCAP_ue=$'\e[0m'        # reset underline
-# export GROFF_NO_SGR=1
+# colored man pages
+# there are a few different options, and it's not clear which is best
+if command -v nvim >/dev/null; then
+	# WARNING: if nvim is installed via snap, this won't work
+	export MANPAGER='nvim +Man! '
+elif command -v bat >/dev/null; then
+	# this should probably be the best option in the long term, but still seems to have issues
+	export MANROFFOPT='-c'
+	export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+else
+	# old way of doing colored man pages, sometimes better than using bat; see https://unix.stackexchange.com/questions/119/colors-in-man-pages
+	export MANPAGER="less -s -M -Dd+g -Du+b"
+	export MANPAGER="less -s -M +Gg"
+	export LESS_TERMCAP_mb=$'\e[1;31m'     # begin bold
+	export LESS_TERMCAP_md=$'\e[1;34m'     # begin blink
+	export LESS_TERMCAP_so=$'\e[01;45;37m' # begin reverse video
+	export LESS_TERMCAP_us=$'\e[01;36m'    # begin underline
+	export LESS_TERMCAP_me=$'\e[0m'        # reset bold/blink
+	export LESS_TERMCAP_se=$'\e[0m'        # reset reverse video
+	export LESS_TERMCAP_ue=$'\e[0m'        # reset underline
+	export GROFF_NO_SGR=1
+fi
 
 # LazyGit multiple config files
 export LG_CONFIG_FILE="${XDG_CONFIG_HOME}/lazygit/config.yml,${XDG_CONFIG_HOME}/lazygit/theme.yml"
