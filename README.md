@@ -99,7 +99,7 @@ All of these tools should work in the TTY or a terminal emulator. Sometimes also
 - `less` - standard pager, many other applications need this
 - `nvim` - the main editor and manpager. (NOTE: Debian-derived distros should install this via the `deb-install-tarballs` script. Do not use the Snap, random crap such as the manpager will break.)
   - I use `LazyVim` to manage most things automatically but not everything is. Run `LazyHealth` inside of a Neovim session to check for any other missing dependencies not mentioned here
-  - I will eventually want to manage all of my development tools directly (via the package manager or my own scripts) instead of through `meson` . I prefer to be able to run any tools directly through the CLI/scripts if necessary.
+  - I will eventually want to manage all of my development tools directly (via the package manager or my own scripts) instead of through `mason` . I prefer to be able to run any tools directly through the CLI/scripts if necessary.
 - `curl` AND `wget` - I usually use `curl` in scripts but sometimes use `wget`
 - `jq` - any POSIX script which calls a JSON API will use this (sometimes it's okay to write these scripts in Python)
 - `python` - needed for a couple of my own scripts. Currently targeting `>=3.12`
@@ -139,6 +139,6 @@ All of these tools should work in the TTY or a terminal emulator. Sometimes also
 ## TODOs
 
 - Add dotfiles which automatically work for `/usr/bin/login` (`.zprofile`, `.bash_profile`, and similar), and either also add dotfiles for `.profile` or whatever files login/session managers like GDM use, or just always assume `/usr/bin/login`
-- don't use `meson` to manage binaries, install these in such a way that they can be used from the CLI too
+- don't use `mason` to manage binaries, install these in such a way that they can be used from the CLI too
 - `df-bootstrap` script should manage updating everything except the actual package manager
 - figure out a way to store some specific browser extension configuration, i.e. Stylus CSS rules
