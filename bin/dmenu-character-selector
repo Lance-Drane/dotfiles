@@ -8,7 +8,7 @@ set -u
 	notify-send --urgency low --transient "File $1 does not exist"
 	exit 1
 }
-character=$(rofi -dmenu -p "${2:-Select a character}" <"$1" | awk '{printf "%s", $1}')
+character=$(rofi -dmenu -i -p "${2:-Select a character}" <"$1" | awk '{printf "%s", $1}')
 [ -n "$character" ] || exit
 
 printf '%s' "$character" | xdotool type --clearmodifiers --file - # this will not always work, so just copy the character
