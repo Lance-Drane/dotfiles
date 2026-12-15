@@ -34,19 +34,24 @@ alias bc='bc -lq' # -q is not POSIX
 alias nohup="nohup "
 
 # FD, remember to never use the ubuntu version because it's out of date and is called 'fdfind'
-command -v fd >/dev/null && {
+if command -v fd >/dev/null; then
 	alias fd='fd --hyperlink=auto --hidden --exclude .git'
 	export FZF_DEFAULT_COMMAND='fd --hidden --exclude .git'
 	export FZF_ALT_C_COMMAND='fd --hidden --exclude .git --type d'
 	export FZF_CTRL_T_COMMAND='fd --hidden --exclude .git --type f'
-}
+else
+	export FZF_DEFAULT_COMMAND='find . ! -path .git'
+	export FZF_ALT_C_COMMAND='find . -type d ! -path .git'
+	export FZF_CTRL_T_COMMAND='find . -type f ! -path .git'
+fi
 
 # FZF
 export FZF_CTRL_R_OPTS="--bind 'ctrl-y:execute-silent(echo -n {2..} | xclip -selection clipboard)+abort' --color header:italic --header 'Press CTRL-Y to copy command into clipboard'"
 export FZF_ALT_C_OPTS="--preview 'eza --color=always --hyperlink -agl --icons --group-directories-first {}'"
-# TODO get kitty preview working, even https://github.com/junegunn/fzf/blob/master/bin/fzf-preview.sh does not seem to work for me
-#export FZF_CTRL_T_OPTS="--walker-skip .git,node_modules,target,.venv --preview 'case \$(file --mime-type -b {}) in inode/directory) eza --color=always -agl --icons --group-directories-first {} ;; image/*) kitty icat --clear --transfer-mode=memory --stdin=no --place=\${FZF_PREVIEW_COLUMNS}x\${FZF_PREVIEW_LINES}@0x0 {} | sed '\$d' | sed \$'\$s/\$/\\e[m/' ;; *) bat -n --color=always {} ;; esac' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
-export FZF_CTRL_T_OPTS="--preview 'case \$(file --mime-type -b {}) in *) bat -n --color=always {} ;; esac' --bind 'ctrl-/:change-preview-window(down|hidden|)' --header 'CTRL-/ changes preview window position'"
+# preview cmd kept in single quotes so fzf's own '...' around it never nests; must not contain single quotes
+_df_fzf_ctrl_t_preview='case $(file --mime-type -b {}) in image/*) kitten icat --clear --transfer-mode=memory --unicode-placeholder --stdin=no --place=${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0 {} | sed "\$d" | sed "\$s/\$/$(printf "\033[m")/" ;; *) bat -n --color=always {} ;; esac'
+export FZF_CTRL_T_OPTS="--preview '$_df_fzf_ctrl_t_preview' --bind 'ctrl-/:change-preview-window(down|hidden|)' --header 'CTRL-/ changes preview window position'"
+unset _df_fzf_ctrl_t_preview
 
 # less
 export LESS="-iMR --use-color"
