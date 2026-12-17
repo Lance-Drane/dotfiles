@@ -1,13 +1,14 @@
 set nocompatible
 filetype plugin indent on
 syntax on
-set noswapfile
-set hidden
-set viminfofile=NONE
+set autoindent
 set expandtab
 set shiftwidth=4
 set softtabstop=4
 set tabstop=4
+set noswapfile
+set hidden
+set viminfofile=NONE
 set smartindent
 set number
 set relativenumber
